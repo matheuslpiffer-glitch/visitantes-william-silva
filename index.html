@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Identificação de Visitante — E. E. Prof. William Silva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  /* ── https://script.google.com/macros/s/AKfycbzfYefax2qgrKLR3bLH2yyZwGB7_VD68Uwwf3eqSHr1wMH1_Ed3NCP_jus7dUjPQIgm-w/exec ── */
+  /* Variável definida no JS abaixo: SCRIPT_URL          */
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-dark: #0d3d21;
+    --green-mid:  #1a6b3a;
+    --green-lite: #e8f5ee;
+    --gold:       #f0a500;
+    --gold-lite:  #fff8e1;
+    --text:       #1a1a1a;
+    --muted:      #6b7280;
+    --border:     #e5e7eb;
+    --bg:         #f4f6f4;
+    --white:      #ffffff;
+    --radius:     14px;
+    --shadow:     0 8px 40px rgba(13,61,33,.18);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem 4rem;
+    color: var(--text);
+  }
+
+  /* ── Background pattern ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(26,107,58,.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 100%, rgba(240,165,0,.08) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page { position: relative; z-index: 1; width: 100%; max-width: 540px; }
+
+  /* ── Header ── */
+  .header {
+    background: linear-gradient(150deg, var(--green-dark) 0%, var(--green-mid) 100%);
+    border-radius: var(--radius) var(--radius) 0 0;
+    padding: 2rem 1.5rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.05);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 28px;
+    background: var(--white);
+    border-radius: 28px 28px 0 0;
+  }
+
+  .logo {
+    width: 80px; height: 80px;
+    background: var(--white);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem;
+    border: 4px solid var(--gold);
+    font-size: 2rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,.2);
+    position: relative;
+  }
+  .school-name {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.3;
+  }
+  .school-sub {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,.7);
+    margin-top: 0.35rem;
+    letter-spacing: .03em;
+  }
+  .badge-visitor {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--gold);
+    color: var(--green-dark);
+    font-family: 'Sora', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: .35rem 1rem;
+    border-radius: 20px;
+    margin-top: .9rem;
+  }
+
+  /* ── Card ── */
+  .card {
+    background: var(--white);
+    border-radius: 0 0 var(--radius) var(--radius);
+    box-shadow: var(--shadow);
+    padding: 0 1.5rem 1.5rem;
+  }
+
+  /* ── Section labels ── */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--green-mid);
+    padding: 1.25rem 0 .6rem;
+    border-top: 1px solid var(--border);
+    margin-top: .75rem;
+  }
+  .section-label:first-child { border-top: none; margin-top: 0; padding-top: .5rem; }
+  .section-icon {
+    width: 24px; height: 24px;
+    background: var(--green-lite);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .8rem;
+  }
+
+  /* ── Fields ── */
+  .field { margin-bottom: .75rem; }
+  .field label {
+    display: block;
+    font-size: .73rem;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: .3rem;
+  }
+  .field label .req { color: var(--gold); margin-left: 2px; }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: .65rem .85rem;
+    font-size: .88rem;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: #fafafa;
+    transition: border-color .2s, background .2s, box-shadow .2s;
+    outline: none;
+    appearance: none;
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--green-mid);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(26,107,58,.1);
+  }
+  .field textarea { resize: none; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; }
+
+  /* ── Radio / Checkbox pills ── */
+  .pill-group { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .pill { position: relative; }
+  .pill input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .pill label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: .5rem .9rem;
+    border: 1.5px solid var(--border);
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: .8rem;
+    font-weight: 500;
+    color: var(--muted);
+    background: #fafafa;
+    transition: all .18s;
+    user-select: none;
+    white-space: nowrap;
+  }
+  .pill input:checked + label {
+    border-color: var(--green-mid);
+    background: var(--green-lite);
+    color: var(--green-dark);
+    font-weight: 600;
+  }
+  .pill label:hover { border-color: var(--green-mid); }
+
+  /* ── Submit button ── */
+  .btn-submit {
+    width: 100%;
+    background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    padding: 1rem;
+    font-family: 'Sora', sans-serif;
+    font-size: .95rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 1.25rem;
+    letter-spacing: .02em;
+    transition: transform .15s, box-shadow .15s, opacity .15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(13,61,33,.35); }
+  .btn-submit:active { transform: translateY(0); }
+  .btn-submit:disabled { opacity: .6; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  /* ── Alerts ── */
+  .alert {
+    border-radius: 10px;
+    padding: .7rem .9rem;
+    font-size: .8rem;
+    margin-top: .75rem;
+    display: none;
+    align-items: center;
+    gap: 8px;
+  }
+  .alert.warn  { background: var(--gold-lite);  color: #7a5200; border: 1px solid #fcd34d; display: flex; }
+  .alert.error { background: #fff0f0; color: #b91c1c; border: 1px solid #fca5a5; display: flex; }
+
+  /* ── Success view ── */
+  #success-view { display: none; padding: 1.5rem; text-align: center; }
+  .check-circle {
+    width: 72px; height: 72px;
+    background: var(--green-lite);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 2rem;
+    animation: pop .4s cubic-bezier(.36,.07,.19,.97);
+  }
+  @keyframes pop { 0%{transform:scale(.5);opacity:0} 80%{transform:scale(1.1)} 100%{transform:scale(1);opacity:1} }
+
+  .success-name {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--green-dark);
+  }
+  .success-meta { font-size: .82rem; color: var(--muted); margin: .35rem 0 1.25rem; }
+
+  .qr-box {
+    background: var(--bg);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border: 1.5px solid var(--border);
+  }
+  .qr-box canvas { display: block; margin: 0 auto; border-radius: 8px; }
+  .qr-label { font-size: .7rem; color: var(--muted); margin-top: .75rem; }
+  .visitor-id-tag {
+    display: inline-block;
+    background: var(--green-dark);
+    color: var(--white);
+    font-family: monospace;
+    font-size: .75rem;
+    padding: .3rem .8rem;
+    border-radius: 20px;
+    margin-top: .5rem;
+    letter-spacing: .05em;
+  }
+
+  .btn-print {
+    background: var(--white);
+    color: var(--green-dark);
+    border: 2px solid var(--green-mid);
+    border-radius: 10px;
+    padding: .65rem 1.2rem;
+    font-family: 'Sora', sans-serif;
+    font-size: .85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s;
+    margin-right: .5rem;
+  }
+  .btn-print:hover { background: var(--green-lite); }
+
+  .btn-new {
+    background: var(--gold);
+    color: var(--green-dark);
+    border: none;
+    border-radius: 10px;
+    padding: .65rem 1.2rem;
+    font-family: 'Sora', sans-serif;
+    font-size: .85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity .15s;
+  }
+  .btn-new:hover { opacity: .88; }
+
+  .btn-row { display: flex; justify-content: center; gap: .5rem; flex-wrap: wrap; margin-top: .75rem; }
+
+  /* ── Footer ── */
+  .footer {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: .7rem;
+    color: var(--muted);
+  }
+
+  /* ── Loading spinner ── */
+  .spinner {
+    display: inline-block;
+    width: 14px; height: 14px;
+    border: 2px solid rgba(255,255,255,.4);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+    vertical-align: middle;
+    margin-right: 6px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── Print ── */
+  @media print {
+    body { background: white; padding: 0; }
+    body::before { display: none; }
+    .btn-row, .footer { display: none; }
+    .qr-box { border: 1px solid #ccc; }
+  }
+
+  @media (max-width: 480px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .pill-group { gap: .35rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="header">
+    <div class="logo">🏫</div>
+    <div class="school-name">E. E. Professor William Silva</div>
+    <div class="school-sub">Estado de Minas Gerais · Secretaria de Educação</div>
+    <div class="badge-visitor">📋 Identificação de Visitante</div>
+  </div>
+
+  <div class="card">
+
+    <!-- ══════════════ FORMULÁRIO ══════════════ -->
+    <div id="form-view">
+
+      <div class="section-label">
+        <div class="section-icon">👤</div> Dados Pessoais
+      </div>
+
+      <div class="field">
+        <label>Nome completo <span class="req">*</span></label>
+        <input type="text" id="nome" placeholder="Nome do visitante" autocomplete="name">
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>RG <span class="req">*</span></label>
+          <input type="text" id="rg" placeholder="00.000.000-0">
+        </div>
+        <div class="field">
+          <label>Contato <span class="req">*</span></label>
+          <input type="tel" id="contato" placeholder="(00) 00000-0000">
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Função <span class="req">*</span></label>
+          <input type="text" id="funcao" placeholder="Ex: Inspetor, Pai/Mãe...">
+        </div>
+        <div class="field">
+          <label>Data <span class="req">*</span></label>
+          <input type="date" id="data">
+        </div>
+      </div>
+
+      <div class="section-label">
+        <div class="section-icon">🏢</div> Origem
+      </div>
+
+      <div class="field">
+        <label>Setor de origem <span class="req">*</span></label>
+        <div class="pill-group">
+          <div class="pill"><input type="radio" name="setor" id="s1" value="SEDUC"><label for="s1">SEDUC</label></div>
+          <div class="pill"><input type="radio" name="setor" id="s2" value="URE"><label for="s2">URE</label></div>
+          <div class="pill"><input type="radio" name="setor" id="s3" value="Prefeitura"><label for="s3">Prefeitura</label></div>
+          <div class="pill"><input type="radio" name="setor" id="s4" value="Outros"><label for="s4">Outros</label></div>
+        </div>
+      </div>
+
+      <div class="section-label">
+        <div class="section-icon">🚪</div> Detalhes da Visita
+      </div>
+
+      <div class="field">
+        <label>Motivo da visita <span class="req">*</span></label>
+        <textarea id="motivo" rows="3" placeholder="Descreva brevemente o motivo da visita..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Visita agendada? <span class="req">*</span></label>
+        <div class="pill-group">
+          <div class="pill"><input type="radio" name="agendado" id="a1" value="Sim"><label for="a1">✅ Sim</label></div>
+          <div class="pill"><input type="radio" name="agendado" id="a2" value="Não"><label for="a2">❌ Não</label></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Setor que irá atender <span class="req">*</span></label>
+        <div class="pill-group">
+          <div class="pill"><input type="radio" name="qual_setor" id="qs1" value="Direção"><label for="qs1">Direção</label></div>
+          <div class="pill"><input type="radio" name="qual_setor" id="qs2" value="Vice-direção"><label for="qs2">Vice-direção</label></div>
+          <div class="pill"><input type="radio" name="qual_setor" id="qs3" value="Coordenação"><label for="qs3">Coordenação</label></div>
+          <div class="pill"><input type="radio" name="qual_setor" id="qs4" value="Outros"><label for="qs4">Outros</label></div>
+        </div>
+      </div>
+
+      <div class="alert warn" id="alert-warn">⚠️ Preencha todos os campos obrigatórios.</div>
+      <div class="alert error" id="alert-error"></div>
+
+      <button class="btn-submit" id="btn-submit" onclick="registrar()">
+        Registrar Visita →
+      </button>
+    </div>
+
+    <!-- ══════════════ SUCESSO + QR CODE ══════════════ -->
+    <div id="success-view">
+      <div class="check-circle">✅</div>
+      <div class="success-name" id="s-nome"></div>
+      <div class="success-meta" id="s-meta"></div>
+
+      <div class="qr-box">
+        <div id="qrcode"></div>
+        <div class="qr-label">Apresente este QR Code na recepção</div>
+        <div class="visitor-id-tag" id="s-id"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-print" onclick="window.print()">🖨️ Imprimir</button>
+        <button class="btn-new" onclick="novaVisita()">+ Nova visita</button>
+      </div>
+    </div>
+
+  </div><!-- /card -->
+
+  <div class="footer">
+    Sistema de Controle de Acesso · E. E. Prof. William Silva<br>
+    Todos os dados são registrados de forma segura no Google Drive.
+  </div>
+</div><!-- /page -->
+
+<script>
+// ══════════════════════════════════════════════════
+// ⚙️  COLE AQUI A URL DO SEU GOOGLE APPS SCRIPT
+// ══════════════════════════════════════════════════
+const SCRIPT_URL = 'COLE_A_URL_AQUI';
+// ══════════════════════════════════════════════════
+
+document.getElementById('data').value = new Date().toISOString().slice(0, 10);
+
+function v(id) { return (document.getElementById(id) || {}).value || ''; }
+function r(name) { const el = document.querySelector(`input[name="${name}"]:checked`); return el ? el.value : ''; }
+
+function showAlert(id, show) {
+  document.getElementById(id).style.display = show ? 'flex' : 'none';
+}
+
+async function registrar() {
+  // Validação
+  const nome = v('nome').trim(), rg = v('rg').trim(), contato = v('contato').trim(),
+    funcao = v('funcao').trim(), data = v('data'), motivo = v('motivo').trim(),
+    setor = r('setor'), agendado = r('agendado'), qualSetor = r('qual_setor');
+
+  showAlert('alert-warn', false);
+  showAlert('alert-error', false);
+
+  if (!nome || !rg || !contato || !funcao || !data || !motivo || !setor || !agendado || !qualSetor) {
+    showAlert('alert-warn', true);
+    return;
+  }
+
+  const btn = document.getElementById('btn-submit');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Registrando...';
+
+  const hora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  const id = 'VIS-' + Date.now().toString(36).toUpperCase();
+
+  const payload = { id, nome, rg, contato, funcao, setor, motivo, qualSetor, agendado, data, hora };
+
+  try {
+    await fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    mostrarSucesso(payload);
+  } catch (err) {
+    showAlert('alert-error', true);
+    document.getElementById('alert-error').textContent = '❌ Erro de conexão. Verifique a internet e tente novamente.';
+    btn.disabled = false;
+    btn.textContent = 'Registrar Visita →';
+  }
+}
+
+function mostrarSucesso(d) {
+  document.getElementById('form-view').style.display = 'none';
+  const sv = document.getElementById('success-view');
+  sv.style.display = 'block';
+
+  document.getElementById('s-nome').textContent = d.nome;
+  const dataFmt = new Date(d.data + 'T12:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+  document.getElementById('s-meta').textContent = `${d.setor} · ${d.qualSetor} · ${dataFmt} às ${d.hora}`;
+  document.getElementById('s-id').textContent = d.id;
+
+  // Gera QR Code
+  document.getElementById('qrcode').innerHTML = '';
+  new QRCode(document.getElementById('qrcode'), {
+    text: JSON.stringify({ id: d.id, nome: d.nome, setor: d.setor, destino: d.qualSetor, agendado: d.agendado, data: d.data, hora: d.hora, escola: 'E.E. Prof. William Silva' }),
+    width: 200,
+    height: 200,
+    colorDark: '#0d3d21',
+    colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.M
+  });
+}
+
+function novaVisita() {
+  document.getElementById('success-view').style.display = 'none';
+  document.getElementById('form-view').style.display = 'block';
+  document.getElementById('btn-submit').disabled = false;
+  document.getElementById('btn-submit').textContent = 'Registrar Visita →';
+  ['nome','rg','contato','funcao','motivo'].forEach(id => document.getElementById(id).value = '');
+  document.querySelectorAll('input[type=radio]').forEach(r => r.checked = false);
+  document.getElementById('data').value = new Date().toISOString().slice(0, 10);
+  showAlert('alert-warn', false);
+  showAlert('alert-error', false);
+}
+</script>
+</body>
+</html>
